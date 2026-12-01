@@ -11,7 +11,8 @@ from unittest.mock import patch
 from evaluation import baseline_comparison, review_scores, usability_summary
 from finance import calculate
 from pilot import recommend, reconcile
-from reviews import analyze, llm_analyze, parse_reviews
+from reviews import AIAnalysisError, analyze, llm_analyze, parse_reviews
+from urllib.error import HTTPError
 from simulator import simulate
 from storage import history, save
 from workflow import import_listings, import_offers
@@ -66,6 +67,26 @@ class UpgradeTests(unittest.TestCase):
         with patch('urllib.request.urlopen', return_value=io.BytesIO(json.dumps(simulated_response).encode())):
             result = llm_analyze(rows, 'test-key', 'https://example.org/v1', 'test-model')
         self.assertEqual(result[0]['evidence'], [rows[0]])
+
+    def test_ai_error_reports_format_and_provider_status(self):
+        base = 'https://api.openai.com/v1'
+        with patch('reviews.request_completion', return_value={
+            'choices': [{'message': {'content': '{"unexpected": []}'}}],
+        }):
+            with self.assertRaisesRegex(AIAnalysisError, 'expected review analysis'):
+                llm_analyze([], 'test-key', base, 'gpt-4o-mini')
+
+        for status, code, expected in (
+            (401, 'invalid_api_key', 'rejected the API key'),
+            (429, 'insufficient_quota', 'out of quota'),
+            (404, 'model_not_found', 'access the selected model'),
+        ):
+            body = io.BytesIO(json.dumps({'error': {'code': code, 'message': 'PRIVATE'}}).encode())
+            error = HTTPError(base, status, 'provider error', {}, body)
+            with patch('reviews.request_completion', side_effect=error):
+                with self.assertRaisesRegex(AIAnalysisError, expected) as caught:
+                    llm_analyze([], 'test-key', base, 'gpt-4o-mini')
+                self.assertNotIn('PRIVATE', str(caught.exception))
 
     def test_baseline_and_usability(self):
         choices = [dict(profile=profile, method=method, choice=choice)

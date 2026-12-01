@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 from finance import calculate
-from reviews import parse_reviews, analyze, llm_analyze
+from reviews import AIAnalysisError, parse_reviews, analyze, llm_analyze
 from simulator import simulate
 from storage import save, history
 from pilot import recommend
@@ -189,7 +189,8 @@ elif S.page==PAGES[1]:
         if b.button('Analyze with AI',width='stretch',disabled=not (api and consent)):
             try:
                 with st.spinner('Analyzing review themes...'): S.analysis=llm_analyze(S.reviews,api,base,model); S.analysis_label='LLM themes with original source quotations'
-            except Exception as e: st.error(f'AI analysis unavailable: {type(e).__name__}. Use offline analysis or check settings.')
+            except AIAnalysisError as error:
+                st.error(f'AI analysis unavailable. {error}')
         results=S.analysis if S.analysis is not None else analyze(S.reviews); st.caption((S.analysis_label if S.analysis is not None else 'Offline keyword preview')+' · Topic counts overlap. Review excerpts do not establish market demand.')
         for t in results:
             with st.expander(f"{t['topic']} · {t['count']} excerpts",expanded=True):
