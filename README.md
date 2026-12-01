@@ -1,8 +1,5 @@
 # business-opportunity-lab
 
-MIS3012 Group 14. This upgraded Streamlit version builds on the group's
-[original project](https://github.com/yz6953807-cmd/business-opportunity-lab)
-and keeps its four-page seller workflow.
 
 ## Run the app
 
