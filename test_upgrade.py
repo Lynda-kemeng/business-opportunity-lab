@@ -141,6 +141,39 @@ class StreamlitWorkflowTests(unittest.TestCase):
             second.radio(key='page').set_value(second.radio(key='page').options[1]).run()
             self.assertTrue(next(button for button in second.button if button.label == 'Analyze with AI').disabled)
 
+    def test_review_form_requires_permission_and_renders_completed_result(self):
+        from streamlit.testing.v1 import AppTest
+
+        result = [{
+            'topic': 'Installation', 'summary': 'Fixture summary',
+            'count': 1, 'evidence': [],
+        }]
+        with patch.dict(os.environ, {'LAB_PUBLIC_DEMO': '1'}), patch(
+            'reviews.llm_analyze', return_value=result
+        ) as request:
+            app = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=20).run()
+            app.text_input(key='llm_key').set_value('test-key').run()
+            app.radio(key='page').set_value(app.radio(key='page').options[1]).run()
+
+            def submit(label):
+                next(button for button in app.button if button.label == label).click().run()
+
+            submit('Analyze with AI')
+            request.assert_not_called()
+            self.assertIn('Confirm permission', app.error[0].value)
+
+            consent = next(box for box in app.checkbox if box.label.startswith('I have permission'))
+            consent.check()
+            submit('Analyze with AI')
+            self.assertFalse(app.exception)
+            request.assert_called_once()
+            self.assertEqual(app.session_state['analysis'], result)
+            self.assertTrue(any(item.label == 'Installation · 1 excerpts' for item in app.expander))
+
+            submit('Analyze reviews (offline)')
+            self.assertEqual(app.session_state['analysis_label'], 'Keyword matching')
+            request.assert_called_once()
+
     def test_full_ui_flow(self):
         from streamlit.testing.v1 import AppTest
 

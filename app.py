@@ -11,11 +11,7 @@ from panels import evaluation_panel, pilot_panel, read_csv
 from workflow import SELLER_PROFILES, SOURCE_TYPES, import_listings, import_offers
 
 ROOT=Path(__file__).parent
-st.set_page_config(page_title='business-opportunity-lab',page_icon='◈',layout='wide',initial_sidebar_state='expanded')
-st.markdown('''<style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--accent:#176c58} .stApp{background:#f6f8f6;color:#142d28} [data-testid="stSidebar"]{background:#eaf1ed;border-right:1px solid #d5e0da} html,body,[class*="css"]{font-family:Manrope,system-ui,sans-serif} .block-container{padding-top:2rem;max-width:1240px} h1,h2,h3{letter-spacing:-.045em;color:#173d32} .eyebrow{font-size:11px;letter-spacing:.16em;color:#53746a;text-transform:uppercase;font-weight:800;margin-bottom:8px} .hero{background:#163f35;color:#fff;padding:25px 30px;border-radius:18px;margin-bottom:22px} .hero h1{color:white;font-size:34px;margin:0 0 6px} .hero p{color:#cae0d8;margin:0;font-size:15px} [data-testid="stMetric"]{background:#fff;border:1px solid #dce7df;border-radius:14px;padding:16px} [data-testid="stMetricValue"]{color:#194e40;font-weight:700} [data-testid="stVerticalBlockBorderWrapper"]{background:#fff;border-radius:14px} .stButton button[kind="primary"]{background:#176c58;border:0;color:white} .stButton button{border-radius:8px} .stTabs [data-baseweb="tab-list"]{gap:15px} .subtle{font-size:13px;color:#577267} footer{visibility:hidden}
-</style>''',unsafe_allow_html=True)
+st.set_page_config(page_title='business-opportunity-lab', layout='wide', initial_sidebar_state='expanded')
 PAGES=['01  Setup','02  Compare','03  Check costs','04  Decide']
 S=st.session_state
 PUBLIC_DEMO = os.getenv('LAB_PUBLIC_DEMO', '1') != '0'
@@ -57,12 +53,17 @@ def restore(record_id, payload):
     go(0)
 
 def current(): return next(p for p in S.config['products'] if p['id']==S.selected)
-def nav(prev=None,nxt=None):
-    a,b=st.columns(2)
-    if prev is not None: a.button('← Back',on_click=go,args=(prev,),width='stretch')
-    if nxt is not None: b.button('Continue →',on_click=go,args=(nxt,),type='primary',width='stretch')
-def title(n,name,desc):
-    st.markdown(f'<div class="eyebrow">business-opportunity-lab / STEP {n} OF 4</div><div class="hero"><h1>{name}</h1><p>{desc}</p></div>',unsafe_allow_html=True)
+def nav(prev=None, nxt=None):
+    st.divider()
+    back, forward = st.columns(2)
+    if prev is not None:
+        back.button('Back', on_click=go, args=(prev,))
+    if nxt is not None:
+        forward.button(f'Continue to {PAGES[nxt].split(maxsplit=1)[1]}', on_click=go, args=(nxt,), type='primary')
+
+def title(name):
+    st.title(name, anchor=False)
+
 def show_metrics(f):
     if not f['complete']: st.error('; '.join(f['errors'])); return
     cols=st.columns(4)
@@ -98,11 +99,11 @@ def edit_offer(p):
         index=int(not dimensions_changed and previous['fit_status'] == 'Verified'),key=prefix+'fit_'+fit_token)
 
 with st.sidebar:
-    st.markdown('### ◈ business-opportunity-lab')
-    st.caption('GROUP 14  ·  MIS3012')
-    st.radio('WORKSPACE',PAGES,key='page')
-    st.divider(); st.caption('SELLER PROFILE'); st.metric('Available cash',money(S.config['budget'])); st.caption(f"Inventory limit {money(S.config['inventory_limit'])}  ·  Reserve {money(S.config['protected_cash'])}")
-    st.divider(); st.caption('Decision support, not a sales prediction. Sample offers and reviews are synthetic or assumed.')
+    st.subheader('business-opportunity-lab', anchor=False)
+    st.caption('MIS3012 · Group 14')
+    st.radio('Pages', PAGES, key='page')
+    st.divider(); st.caption('SELLER PROFILE'); st.metric('Available cash',money(S.config['budget'])); st.caption(f"Inventory limit {money(S.config['inventory_limit'])} · Reserve {money(S.config['protected_cash'])}")
+    st.divider(); st.caption('The default offers and reviews are sample data.')
     with st.expander('Optional AI settings'):
         api = '' if PUBLIC_DEMO else os.getenv('LLM_API_KEY', '')
         if api:
@@ -116,7 +117,7 @@ with st.sidebar:
         st.caption('AI analysis sends supplied review text to the configured provider after you confirm permission.')
 
 if S.page==PAGES[0]:
-    title(1,'Set up your opportunity','Start with your cash constraints, customer evidence and three comparable product offers.')
+    title('Set up your opportunity')
     with st.container(border=True):
         st.subheader('Seller profile')
         if S.parent_id is not None:
@@ -181,17 +182,36 @@ if S.page==PAGES[0]:
         st.download_button('Export current inputs',json.dumps(S.config,indent=2),'market.json','application/json')
     nav(nxt=1)
 elif S.page==PAGES[1]:
-    title(2,'Compare the opportunities','Use customer evidence and comparable product information to shortlist a product.')
+    title('Compare the opportunities')
     with st.container(border=True):
-        st.subheader('Customer evidence'); a,b=st.columns(2)
-        if a.button('Analyze reviews (offline)',width='stretch'): S.analysis=analyze(S.reviews); S.analysis_label='Keyword matching (not LLM)'
-        consent = b.checkbox('I have permission to send these reviews to the provider', disabled=not bool(api))
-        if b.button('Analyze with AI',width='stretch',disabled=not (api and consent)):
-            try:
-                with st.spinner('Analyzing review themes...'): S.analysis=llm_analyze(S.reviews,api,base,model); S.analysis_label='LLM themes with original source quotations'
-            except AIAnalysisError as error:
-                st.error(f'AI analysis unavailable. {error}')
-        results=S.analysis if S.analysis is not None else analyze(S.reviews); st.caption((S.analysis_label if S.analysis is not None else 'Offline keyword preview')+' · Topic counts overlap. Review excerpts do not establish market demand.')
+        st.subheader('Customer evidence')
+        with st.form('review_analysis', border=False, enter_to_submit=False):
+            consent = st.checkbox(
+                'I have permission to send these reviews to the provider',
+                disabled=not bool(api),
+            )
+            offline, ai = st.columns(2)
+            run_offline = offline.form_submit_button('Analyze reviews (offline)')
+            run_ai = ai.form_submit_button('Analyze with AI', type='primary', disabled=not bool(api))
+        if run_offline:
+            S.analysis = analyze(S.reviews)
+            S.analysis_label = 'Keyword matching'
+        if run_ai:
+            if not consent:
+                st.error('Confirm permission to send the reviews, then submit again.')
+            else:
+                status = st.empty()
+                status.caption('Analyzing reviews…')
+                try:
+                    S.analysis = llm_analyze(S.reviews, api, base, model)
+                    S.analysis_label = 'AI themes with source quotations'
+                except AIAnalysisError as error:
+                    st.error(f'AI analysis unavailable. {error}')
+                finally:
+                    status.empty()
+        results = S.analysis if S.analysis is not None else analyze(S.reviews)
+        label = S.analysis_label if S.analysis is not None else 'Offline keyword preview'
+        st.caption(f'{label} · Reviews can appear under multiple themes. Excerpts do not establish market demand.')
         for t in results:
             with st.expander(f"{t['topic']} · {t['count']} excerpts",expanded=True):
                 st.write(t['summary'])
@@ -215,7 +235,7 @@ elif S.page==PAGES[1]:
     for col,p in zip(cards,S.config['products']):
         f=calc(p); rows.append({'Product':p['id']+' · '+p['name'],'Price':p['price'],'Landed cost':p['landed'],'MOQ':p['moq'],'Quantity':p['quantity'],'Required cash':f.get('required_cash'),'Quote':p['quote_status'],'Dimensions':p['dimensions'] or 'Missing','Fit':p['fit_status'],'Source type':p.get('source_type','Assumed'),'Delivery per sale':p['delivery'],'Fees per sale':p['fees'],'Refund allowance':p['refund'],'Setup':p['setup'],'Advertising':p['ads'],'Financial flags':', '.join(f['errors']),'Finance':'Pass' if f['valid'] else 'Check / revise'})
         with col,st.container(border=True):
-            st.caption('PRODUCT '+p['id']); st.subheader(p['name']); st.metric('Selling price',money(p['price']) if p['price'] is not None else 'Missing'); st.write('**Strength:** '+p['strength']); st.write('**Risk:** '+p['weakness']); st.write(p['features']); st.caption('Dimensions: '+(p['dimensions'] or 'Missing')); st.caption('Quote: '+p['quote_status']); st.write('Financial checks: '+('Pass' if f['valid'] else 'Needs revision'))
+            st.subheader(f"{p['id']} · {p['name']}"); st.metric('Selling price',money(p['price']) if p['price'] is not None else 'Missing'); st.write('**Strength:** '+p['strength']); st.write('**Risk:** '+p['weakness']); st.write(p['features']); st.caption('Dimensions: '+(p['dimensions'] or 'Missing')); st.caption('Quote: '+p['quote_status']); st.write('Financial checks: '+('Pass' if f['valid'] else 'Needs revision'))
     st.dataframe(pd.DataFrame(rows),hide_index=True,width='stretch')
     if S.listings:
         with st.expander('Comparable listings'):
@@ -225,7 +245,7 @@ elif S.page==PAGES[1]:
     S.selected = product_labels[st.radio('Shortlist a candidate', list(product_labels), index=initial, horizontal=True)]
     nav(prev=0,nxt=2)
 elif S.page==PAGES[2]:
-    title(3,'Check profit & cash','Calculate whether the proposed order fits your limits, before committing any money.')
+    title('Check profit & cash')
     p=current(); st.subheader(p['id']+' · '+p['name']); st.caption('Update inputs in Setup; all calculations and decisions refresh using the latest saved session inputs.')
     st.button('Edit supplier offer / MOQ',on_click=go,args=(0,)); f=calc(p); show_metrics(f)
     if f['complete']:
@@ -244,7 +264,7 @@ elif S.page==PAGES[2]:
                 st.latex(r'm=P-c-v,\quad \Pi(Q)=Qm-A-K'); st.latex(r'I=qc,\quad C=qc+qv+A+K+H'); st.latex(r'Q_{BE}=\lceil(A+K)/m\rceil'); st.latex(r'Q_{cash}=\lceil(qc+A+K)/(P-v)\rceil')
     nav(prev=1,nxt=3)
 else:
-    title(4,'Choose your next action','Make a traceable decision, experiment with synthetic buyers, and save the result.')
+    title('Choose your next action')
     p=current(); f=calc(p); fingerprint=config_fingerprint(); show_metrics(f)
     st.subheader('Evidence and confirmation')
     observed = observed_reviews()
@@ -255,7 +275,7 @@ else:
     demand_supported = (demand and bool(note.strip())) or bool(pilot_supports)
     action,reason=recommend(p,f,S.review_verified and bool(observed),demand_supported,confirmed,pilot)
     with st.container(border=True):
-        st.markdown('**RECOMMENDED NEXT ACTION**'); st.subheader(action); st.write(reason); st.write(f"Candidate: **{p['name']}** · Proposed quantity: **{p.get('quantity')}**")
+        st.caption('Recommendation'); st.subheader(action); st.write(reason); st.write(f"Candidate: **{p['name']}** · Proposed quantity: **{p.get('quantity')}**")
         if f['complete']: st.write(f"Spending ceiling excluding protected cash: **{money(f['required_cash']-f['protected_cash'])}**")
         next_steps=['Check product dimensions / cabinet clearance','Confirm supplier quote, delivery and MOQ','Verify customer evidence and demand','Set advertising ceiling and pilot success criteria']
         if pilot and pilot['record']['source_type'] == 'Observed':

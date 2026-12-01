@@ -3,3 +3,29 @@ maxUploadSize = 5
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#243A54"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F4F7"
+textColor = "#202A36"
+linkColor = "#284C72"
+font = "sans serif"
+headingFontSizes = ["2rem", "1.5rem", "1.125rem"]
+headingFontWeights = [650, 650, 600]
+baseRadius = "0.25rem"
+buttonRadius = "0.25rem"
+borderColor = "#D3DBE3"
+dataframeHeaderBackgroundColor = "#E9EDF2"
+showWidgetBorder = true
+showSidebarBorder = true
+chartCategoricalColors = ["#284C72", "#71859B", "#486D66", "#846040", "#645F7B", "#606D77"]
+
+[theme.sidebar]
+backgroundColor = "#202E3E"
+secondaryBackgroundColor = "#2D3E51"
+textColor = "#F0F3F7"
+primaryColor = "#A8C1DF"
+borderColor = "#53667C"
+linkColor = "#C0D5ED"
