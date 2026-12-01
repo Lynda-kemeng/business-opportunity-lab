@@ -11,7 +11,7 @@ from panels import evaluation_panel, pilot_panel, read_csv
 from workflow import SELLER_PROFILES, SOURCE_TYPES, import_listings, import_offers
 
 ROOT=Path(__file__).parent
-st.set_page_config(page_title='Business Opportunity Lab',page_icon='◈',layout='wide',initial_sidebar_state='expanded')
+st.set_page_config(page_title='business-opportunity-lab',page_icon='◈',layout='wide',initial_sidebar_state='expanded')
 st.markdown('''<style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--accent:#176c58} .stApp{background:#f6f8f6;color:#142d28} [data-testid="stSidebar"]{background:#eaf1ed;border-right:1px solid #d5e0da} html,body,[class*="css"]{font-family:Manrope,system-ui,sans-serif} .block-container{padding-top:2rem;max-width:1240px} h1,h2,h3{letter-spacing:-.045em;color:#173d32} .eyebrow{font-size:11px;letter-spacing:.16em;color:#53746a;text-transform:uppercase;font-weight:800;margin-bottom:8px} .hero{background:#163f35;color:#fff;padding:25px 30px;border-radius:18px;margin-bottom:22px} .hero h1{color:white;font-size:34px;margin:0 0 6px} .hero p{color:#cae0d8;margin:0;font-size:15px} [data-testid="stMetric"]{background:#fff;border:1px solid #dce7df;border-radius:14px;padding:16px} [data-testid="stMetricValue"]{color:#194e40;font-weight:700} [data-testid="stVerticalBlockBorderWrapper"]{background:#fff;border-radius:14px} .stButton button[kind="primary"]{background:#176c58;border:0;color:white} .stButton button{border-radius:8px} .stTabs [data-baseweb="tab-list"]{gap:15px} .subtle{font-size:13px;color:#577267} footer{visibility:hidden}
@@ -62,7 +62,7 @@ def nav(prev=None,nxt=None):
     if prev is not None: a.button('← Back',on_click=go,args=(prev,),width='stretch')
     if nxt is not None: b.button('Continue →',on_click=go,args=(nxt,),type='primary',width='stretch')
 def title(n,name,desc):
-    st.markdown(f'<div class="eyebrow">Business Opportunity Lab / STEP {n} OF 4</div><div class="hero"><h1>{name}</h1><p>{desc}</p></div>',unsafe_allow_html=True)
+    st.markdown(f'<div class="eyebrow">business-opportunity-lab / STEP {n} OF 4</div><div class="hero"><h1>{name}</h1><p>{desc}</p></div>',unsafe_allow_html=True)
 def show_metrics(f):
     if not f['complete']: st.error('; '.join(f['errors'])); return
     cols=st.columns(4)
@@ -98,7 +98,7 @@ def edit_offer(p):
         index=int(not dimensions_changed and previous['fit_status'] == 'Verified'),key=prefix+'fit_'+fit_token)
 
 with st.sidebar:
-    st.markdown('### ◈ Opportunity Lab')
+    st.markdown('### ◈ business-opportunity-lab')
     st.caption('GROUP 14  ·  MIS3012')
     st.radio('WORKSPACE',PAGES,key='page')
     st.divider(); st.caption('SELLER PROFILE'); st.metric('Available cash',money(S.config['budget'])); st.caption(f"Inventory limit {money(S.config['inventory_limit'])}  ·  Reserve {money(S.config['protected_cash'])}")
