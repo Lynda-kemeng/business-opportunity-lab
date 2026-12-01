@@ -1,0 +1,10 @@
+listing_id,product,price,dimensions,moq,delivery_terms,source_type,reference
+A-S1,A,18.90,9 x 6 x 4 in,5,Sample dispatch in 3 days,Synthetic,Fixture A-S1
+A-S2,A,19.90,10 x 7 x 4 in,10,Sample dispatch in 4 days,Synthetic,Fixture A-S2
+A-S3,A,20.90,11 x 8 x 4 in,20,Sample dispatch in 5 days,Synthetic,Fixture A-S3
+B-S1,B,28.90,9 x 6 x 4 in,5,Sample dispatch in 3 days,Synthetic,Fixture B-S1
+B-S2,B,29.90,10 x 7 x 4 in,10,Sample dispatch in 4 days,Synthetic,Fixture B-S2
+B-S3,B,30.90,11 x 8 x 4 in,20,Sample dispatch in 5 days,Synthetic,Fixture B-S3
+C-S1,C,33.90,9 x 6 x 4 in,5,Sample dispatch in 3 days,Synthetic,Fixture C-S1
+C-S2,C,34.90,10 x 7 x 4 in,10,Sample dispatch in 4 days,Synthetic,Fixture C-S2
+C-S3,C,35.90,11 x 8 x 4 in,20,Sample dispatch in 5 days,Synthetic,Fixture C-S3

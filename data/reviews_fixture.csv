@@ -1,0 +1,121 @@
+review_id,product,review,source_type,source_ref
+FX001,A,Installation took me just a few minutes in my first apartment.,Synthetic,Fixture FX001
+FX002,B,I needed a second person to install it in my first apartment.,Synthetic,Fixture FX002
+FX003,C,The assembly instructions were clear in my first apartment.,Synthetic,Fixture FX003
+FX004,A,Assembly required tools I did not own in my first apartment.,Synthetic,Fixture FX004
+FX005,B,I could mount it myself in my first apartment.,Synthetic,Fixture FX005
+FX006,C,The mounting steps were hard to follow in my first apartment.,Synthetic,Fixture FX006
+FX007,A,Installation took me just a few minutes after one week of use.,Synthetic,Fixture FX007
+FX008,B,I needed a second person to install it after one week of use.,Synthetic,Fixture FX008
+FX009,C,The assembly instructions were clear after one week of use.,Synthetic,Fixture FX009
+FX010,A,Assembly required tools I did not own after one week of use.,Synthetic,Fixture FX010
+FX011,B,I could mount it myself after one week of use.,Synthetic,Fixture FX011
+FX012,C,The mounting steps were hard to follow after one week of use.,Synthetic,Fixture FX012
+FX013,A,Installation took me just a few minutes during my weekend trial.,Synthetic,Fixture FX013
+FX014,B,I needed a second person to install it during my weekend trial.,Synthetic,Fixture FX014
+FX015,C,The assembly instructions were clear during my weekend trial.,Synthetic,Fixture FX015
+FX016,A,Assembly required tools I did not own during my weekend trial.,Synthetic,Fixture FX016
+FX017,B,I could mount it myself during my weekend trial.,Synthetic,Fixture FX017
+FX018,C,The mounting steps were hard to follow during my weekend trial.,Synthetic,Fixture FX018
+FX019,A,Installation took me just a few minutes in the shared kitchen.,Synthetic,Fixture FX019
+FX020,B,I needed a second person to install it in the shared kitchen.,Synthetic,Fixture FX020
+FX021,C,The assembly instructions were clear in the shared kitchen.,Synthetic,Fixture FX021
+FX022,A,Assembly required tools I did not own in the shared kitchen.,Synthetic,Fixture FX022
+FX023,B,I could mount it myself in the shared kitchen.,Synthetic,Fixture FX023
+FX024,C,The mounting steps were hard to follow in the shared kitchen.,Synthetic,Fixture FX024
+FX025,A,Installation took me just a few minutes after I rearranged the kitchen.,Synthetic,Fixture FX025
+FX026,B,I needed a second person to install it after I rearranged the kitchen.,Synthetic,Fixture FX026
+FX027,C,The assembly instructions were clear after I rearranged the kitchen.,Synthetic,Fixture FX027
+FX028,A,Assembly required tools I did not own after I rearranged the kitchen.,Synthetic,Fixture FX028
+FX029,B,I could mount it myself after I rearranged the kitchen.,Synthetic,Fixture FX029
+FX030,C,The mounting steps were hard to follow after I rearranged the kitchen.,Synthetic,Fixture FX030
+FX031,B,The adhesive pulled paint off in my first apartment.,Synthetic,Fixture FX031
+FX032,C,It left no mark when I removed it in my first apartment.,Synthetic,Fixture FX032
+FX033,A,Removing the strip took much longer than expected in my first apartment.,Synthetic,Fixture FX033
+FX034,B,The wall looked clean after removal in my first apartment.,Synthetic,Fixture FX034
+FX035,C,The adhesive left a sticky patch in my first apartment.,Synthetic,Fixture FX035
+FX036,A,I removed it without damaging the finish in my first apartment.,Synthetic,Fixture FX036
+FX037,B,The adhesive pulled paint off after one week of use.,Synthetic,Fixture FX037
+FX038,C,It left no mark when I removed it after one week of use.,Synthetic,Fixture FX038
+FX039,A,Removing the strip took much longer than expected after one week of use.,Synthetic,Fixture FX039
+FX040,B,The wall looked clean after removal after one week of use.,Synthetic,Fixture FX040
+FX041,C,The adhesive left a sticky patch after one week of use.,Synthetic,Fixture FX041
+FX042,A,I removed it without damaging the finish after one week of use.,Synthetic,Fixture FX042
+FX043,B,The adhesive pulled paint off during my weekend trial.,Synthetic,Fixture FX043
+FX044,C,It left no mark when I removed it during my weekend trial.,Synthetic,Fixture FX044
+FX045,A,Removing the strip took much longer than expected during my weekend trial.,Synthetic,Fixture FX045
+FX046,B,The wall looked clean after removal during my weekend trial.,Synthetic,Fixture FX046
+FX047,C,The adhesive left a sticky patch during my weekend trial.,Synthetic,Fixture FX047
+FX048,A,I removed it without damaging the finish during my weekend trial.,Synthetic,Fixture FX048
+FX049,B,The adhesive pulled paint off in the shared kitchen.,Synthetic,Fixture FX049
+FX050,C,It left no mark when I removed it in the shared kitchen.,Synthetic,Fixture FX050
+FX051,A,Removing the strip took much longer than expected in the shared kitchen.,Synthetic,Fixture FX051
+FX052,B,The wall looked clean after removal in the shared kitchen.,Synthetic,Fixture FX052
+FX053,C,The adhesive left a sticky patch in the shared kitchen.,Synthetic,Fixture FX053
+FX054,A,I removed it without damaging the finish in the shared kitchen.,Synthetic,Fixture FX054
+FX055,B,The adhesive pulled paint off after I rearranged the kitchen.,Synthetic,Fixture FX055
+FX056,C,It left no mark when I removed it after I rearranged the kitchen.,Synthetic,Fixture FX056
+FX057,A,Removing the strip took much longer than expected after I rearranged the kitchen.,Synthetic,Fixture FX057
+FX058,B,The wall looked clean after removal after I rearranged the kitchen.,Synthetic,Fixture FX058
+FX059,C,The adhesive left a sticky patch after I rearranged the kitchen.,Synthetic,Fixture FX059
+FX060,A,I removed it without damaging the finish after I rearranged the kitchen.,Synthetic,Fixture FX060
+FX061,C,The door would not close in my first apartment.,Synthetic,Fixture FX061
+FX062,A,It fits the opening exactly in my first apartment.,Synthetic,Fixture FX062
+FX063,B,The clearance was too narrow in my first apartment.,Synthetic,Fixture FX063
+FX064,C,The door needed more clearance in my first apartment.,Synthetic,Fixture FX064
+FX065,A,The bracket fit the opening in my first apartment.,Synthetic,Fixture FX065
+FX066,B,The thickness was wrong in my first apartment.,Synthetic,Fixture FX066
+FX067,C,The door would not close after one week of use.,Synthetic,Fixture FX067
+FX068,A,It fits the opening exactly after one week of use.,Synthetic,Fixture FX068
+FX069,B,The clearance was too narrow after one week of use.,Synthetic,Fixture FX069
+FX070,C,The door needed more clearance after one week of use.,Synthetic,Fixture FX070
+FX071,A,The bracket fit the opening after one week of use.,Synthetic,Fixture FX071
+FX072,B,The thickness was wrong after one week of use.,Synthetic,Fixture FX072
+FX073,C,The door would not close during my weekend trial.,Synthetic,Fixture FX073
+FX074,A,It fits the opening exactly during my weekend trial.,Synthetic,Fixture FX074
+FX075,B,The clearance was too narrow during my weekend trial.,Synthetic,Fixture FX075
+FX076,C,The door needed more clearance during my weekend trial.,Synthetic,Fixture FX076
+FX077,A,The bracket fit the opening during my weekend trial.,Synthetic,Fixture FX077
+FX078,B,The thickness was wrong during my weekend trial.,Synthetic,Fixture FX078
+FX079,C,The door would not close in the shared kitchen.,Synthetic,Fixture FX079
+FX080,A,It fits the opening exactly in the shared kitchen.,Synthetic,Fixture FX080
+FX081,B,The clearance was too narrow in the shared kitchen.,Synthetic,Fixture FX081
+FX082,C,The door needed more clearance in the shared kitchen.,Synthetic,Fixture FX082
+FX083,A,The bracket fit the opening in the shared kitchen.,Synthetic,Fixture FX083
+FX084,B,The thickness was wrong in the shared kitchen.,Synthetic,Fixture FX084
+FX085,C,The door would not close after I rearranged the kitchen.,Synthetic,Fixture FX085
+FX086,A,It fits the opening exactly after I rearranged the kitchen.,Synthetic,Fixture FX086
+FX087,B,The clearance was too narrow after I rearranged the kitchen.,Synthetic,Fixture FX087
+FX088,C,The door needed more clearance after I rearranged the kitchen.,Synthetic,Fixture FX088
+FX089,A,The bracket fit the opening after I rearranged the kitchen.,Synthetic,Fixture FX089
+FX090,B,The thickness was wrong after I rearranged the kitchen.,Synthetic,Fixture FX090
+FX091,A,It holds everything I need in my first apartment.,Synthetic,Fixture FX091
+FX092,B,It takes up too much space in my first apartment.,Synthetic,Fixture FX092
+FX093,C,It felt sturdy even fully loaded in my first apartment.,Synthetic,Fixture FX093
+FX094,A,It wobbled with heavy items in my first apartment.,Synthetic,Fixture FX094
+FX095,B,The capacity was just right in my first apartment.,Synthetic,Fixture FX095
+FX096,C,The shelf could hold very little in my first apartment.,Synthetic,Fixture FX096
+FX097,A,It holds everything I need after one week of use.,Synthetic,Fixture FX097
+FX098,B,It takes up too much space after one week of use.,Synthetic,Fixture FX098
+FX099,C,It felt sturdy even fully loaded after one week of use.,Synthetic,Fixture FX099
+FX100,A,It wobbled with heavy items after one week of use.,Synthetic,Fixture FX100
+FX101,B,The capacity was just right after one week of use.,Synthetic,Fixture FX101
+FX102,C,The shelf could hold very little after one week of use.,Synthetic,Fixture FX102
+FX103,A,It holds everything I need during my weekend trial.,Synthetic,Fixture FX103
+FX104,B,It takes up too much space during my weekend trial.,Synthetic,Fixture FX104
+FX105,C,It felt sturdy even fully loaded during my weekend trial.,Synthetic,Fixture FX105
+FX106,A,It wobbled with heavy items during my weekend trial.,Synthetic,Fixture FX106
+FX107,B,The capacity was just right during my weekend trial.,Synthetic,Fixture FX107
+FX108,C,The shelf could hold very little during my weekend trial.,Synthetic,Fixture FX108
+FX109,A,It holds everything I need in the shared kitchen.,Synthetic,Fixture FX109
+FX110,B,It takes up too much space in the shared kitchen.,Synthetic,Fixture FX110
+FX111,C,It felt sturdy even fully loaded in the shared kitchen.,Synthetic,Fixture FX111
+FX112,A,It wobbled with heavy items in the shared kitchen.,Synthetic,Fixture FX112
+FX113,B,The capacity was just right in the shared kitchen.,Synthetic,Fixture FX113
+FX114,C,The shelf could hold very little in the shared kitchen.,Synthetic,Fixture FX114
+FX115,A,It holds everything I need after I rearranged the kitchen.,Synthetic,Fixture FX115
+FX116,B,It takes up too much space after I rearranged the kitchen.,Synthetic,Fixture FX116
+FX117,C,It felt sturdy even fully loaded after I rearranged the kitchen.,Synthetic,Fixture FX117
+FX118,A,It wobbled with heavy items after I rearranged the kitchen.,Synthetic,Fixture FX118
+FX119,B,The capacity was just right after I rearranged the kitchen.,Synthetic,Fixture FX119
+FX120,C,The shelf could hold very little after I rearranged the kitchen.,Synthetic,Fixture FX120

@@ -1,0 +1,12 @@
+{
+  "seed": 1401,
+  "budget": 500,
+  "inventory_limit": 100,
+  "protected_cash": 150,
+  "seller_source_type": "Assumed",
+  "products": [
+    {"id":"A","name":"Adhesive wall rack","price":19.9,"landed":6,"delivery":3,"fees":2,"refund":1,"moq":10,"quantity":50,"setup":40,"ads":40,"dimensions":"","features":"Wall-mounted; no drilling","strength":"Low price; frees counter space","weakness":"Adhesive may damage paint","source_type":"Assumed","quote_status":"Assumed","fit_status":"Unverified","source":"Illustrative assumptions; not a supplier quote","in_stock":true},
+    {"id":"B","name":"Over-cabinet organizer","price":29.9,"landed":9,"delivery":3,"fees":3,"refund":1,"moq":10,"quantity":10,"setup":40,"ads":40,"dimensions":"","features":"Over-door mounting; no adhesive","strength":"Removable; frees counter space","weakness":"Cabinet clearance must be checked","source_type":"Assumed","quote_status":"Assumed","fit_status":"Unverified","source":"Illustrative assumptions; not a supplier quote","in_stock":true},
+    {"id":"C","name":"Freestanding shelf","price":34.9,"landed":12,"delivery":4,"fees":4,"refund":0,"moq":10,"quantity":20,"setup":40,"ads":40,"dimensions":"","features":"Standing shelf; no mounting","strength":"Higher capacity; easy removal","weakness":"Consumes counter space","source_type":"Assumed","quote_status":"Assumed","fit_status":"Unverified","source":"Illustrative assumptions; not a supplier quote","in_stock":true}
+  ]
+}
